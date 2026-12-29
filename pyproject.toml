@@ -8,8 +8,8 @@ license = "MIT"
 authors = [{ name = "AlexBlandin" }]
 dependencies = ["tqdm", "pillow>=11.2.1", "attrs", "cattrs"]
 
-[project.optional-dependencies]
-dev = ["ruff"]
+[dependency-groups]
+dev = ["ruff", "ty", "zuban"]
 
 [project.urls]
 Documentation = "https://github.com/alexblandin/ResizeAll#readme"
@@ -42,6 +42,9 @@ ignore = [
   "COM819", # ruff format
   "ISC001", # ruff format
   "ISC002", # ruff format
+]
+unfixable = [
+  "F401", # don't auto-remove unused imports
 ]
 
 [tool.ruff.lint.pydocstyle]
